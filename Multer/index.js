@@ -2,22 +2,24 @@ const express = require("express");
 const mongoose = require("mongoose");
 const app = express();
 const path = require('path');
-const multer  = require('multer')
-const {storage} = require("./config/cloudinary.js")
-const upload = multer({ storage })
 require("dotenv").config()
+const userRoute = require("./router/User.js")
+const connectDB = require("./config/connectDb.js")
+connectDB()
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
 app.use(express.urlencoded({ extended: true })); 
 app.use(express.json());  
+app.use("/user",userRoute)
 
 app.get("/",(req,res)=>{
     res.render("from.ejs")
 })
 
-app.post('/profile', upload.single('photo'), function (req, res, next) {
+
+app.post('/profile', upload.single('photo'), (req, res) => {
     console.log(req.body)
     res.send(req.file )
 })

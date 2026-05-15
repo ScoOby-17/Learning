@@ -7,12 +7,15 @@
 </head>
 <body>
     <h1>File Uploading</h1>
-    <form action="/profile" enctype="multipart/form-data" method="post">
+    <form action="/user/adduser" enctype="multipart/form-data" method="post">
         <label for="name">Name</label>
         <input type="text" name="name" placeholder="Username">
 
         <label for="photo">Photo</label>
         <input type="file" name="photo" placeholder="Photo">
+
+        <label for="bio">Bio</label>
+        <input type="text" name="bio" placeholder="Write Bio">
 
         <button type="submit">Upload</button>
     </form>
