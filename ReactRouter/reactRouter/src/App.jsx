@@ -10,6 +10,9 @@ import ContactLayout from './layout/ContactLayout.jsx';
 import ContactInfo from './components/ContactInfo.jsx';
 import ContactForm from './components/ContactForm.jsx';
 import NotFound from './components/NotFound.jsx';
+import JobsLayout from './layout/JobsLayout.jsx';
+import Jobs, { jobsLoader } from './pages/Jobs.jsx';
+import JobDetails from './components/JobDetails.jsx';
 
 const App = () => {
   
@@ -24,6 +27,12 @@ const App = () => {
         <Route path='contact' element={<ContactLayout/>}>
           <Route path='info' element={<ContactInfo/>}/>
           <Route path='form' element={<ContactForm/>}/>
+        </Route>
+        
+        {/* react router loader */}
+        <Route path='jobs' element={<JobsLayout/>}>
+           <Route index element={<Jobs/>} loader={jobsLoader}/> {/*first load data and then render job component */}
+           <Route path=':id' element={<JobDetails/>}/>
         </Route>
  
         <Route path='*' element={<NotFound/>}/>

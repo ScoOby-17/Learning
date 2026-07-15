@@ -11,3 +11,10 @@
 5. Nested Routing
 
 6. 404 page not fount handling
+
+7. React router loader (Similar as useEffect Hool)
+   by using React-Router-loadder we can only send get request 
+
+8. Route Parameter and dynamic routing in react js
+
+9. React Router error element
